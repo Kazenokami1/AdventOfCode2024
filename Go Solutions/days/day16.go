@@ -52,75 +52,76 @@ func Day16() {
 	}
 	leastScore := moveRudolphThroughMaze(mazeSquares, rudolph, rudolph.position, "EAST", math.Inf(1))
 	fmt.Printf("Part 1 Answer: %d\n", int(leastScore))
+
 }
 
 func moveRudolphThroughMaze(mazeSquares map[[2]int]*mazeSquare, rudolph *reindeer, lastPosition [2]int, lastFacing string, leastScore float64) float64 {
 	currentSquare := mazeSquares[rudolph.position]
 	rudolph.currentPath = append(rudolph.currentPath, currentSquare.position)
-	if currentSquare.squareType == "E" && currentSquare.score < leastScore {
+	if currentSquare.squareType == "E" && currentSquare.score <= leastScore {
 		return currentSquare.score
 	}
 	for _, exit := range currentSquare.exits {
 		switch rudolph.facing {
 		case "EAST":
-			if exit.position == [2]int{rudolph.position[0], rudolph.position[1] + 1} && currentSquare.score+1 < exit.score {
+			if exit.position == [2]int{rudolph.position[0], rudolph.position[1] + 1} && currentSquare.score+1 <= exit.score {
 				exit.score = currentSquare.score + 1
 				rudolph.position = exit.position
 				leastScore = moveRudolphThroughMaze(mazeSquares, rudolph, currentSquare.position, "EAST", leastScore)
-			} else if exit.position == [2]int{rudolph.position[0] - 1, rudolph.position[1]} && currentSquare.score+1001 < exit.score {
+			} else if exit.position == [2]int{rudolph.position[0] - 1, rudolph.position[1]} && currentSquare.score+1001 <= exit.score {
 				exit.score = currentSquare.score + 1001
 				rudolph.position = exit.position
 				rudolph.facing = "NORTH"
 				leastScore = moveRudolphThroughMaze(mazeSquares, rudolph, currentSquare.position, "EAST", leastScore)
-			} else if exit.position == [2]int{rudolph.position[0] + 1, rudolph.position[1]} && currentSquare.score+1001 < exit.score {
+			} else if exit.position == [2]int{rudolph.position[0] + 1, rudolph.position[1]} && currentSquare.score+1001 <= exit.score {
 				exit.score = currentSquare.score + 1001
 				rudolph.position = exit.position
 				rudolph.facing = "SOUTH"
 				leastScore = moveRudolphThroughMaze(mazeSquares, rudolph, currentSquare.position, "EAST", leastScore)
 			}
 		case "WEST":
-			if exit.position == [2]int{rudolph.position[0], rudolph.position[1] - 1} && currentSquare.score+1 < exit.score {
+			if exit.position == [2]int{rudolph.position[0], rudolph.position[1] - 1} && currentSquare.score+1 <= exit.score {
 				exit.score = currentSquare.score + 1
 				rudolph.position = exit.position
 				leastScore = moveRudolphThroughMaze(mazeSquares, rudolph, currentSquare.position, "WEST", leastScore)
-			} else if exit.position == [2]int{rudolph.position[0] - 1, rudolph.position[1]} && currentSquare.score+1001 < exit.score {
+			} else if exit.position == [2]int{rudolph.position[0] - 1, rudolph.position[1]} && currentSquare.score+1001 <= exit.score {
 				exit.score = currentSquare.score + 1001
 				rudolph.position = exit.position
 				rudolph.facing = "NORTH"
 				leastScore = moveRudolphThroughMaze(mazeSquares, rudolph, currentSquare.position, "WEST", leastScore)
-			} else if exit.position == [2]int{rudolph.position[0] + 1, rudolph.position[1]} && currentSquare.score+1001 < exit.score {
+			} else if exit.position == [2]int{rudolph.position[0] + 1, rudolph.position[1]} && currentSquare.score+1001 <= exit.score {
 				exit.score = currentSquare.score + 1001
 				rudolph.position = exit.position
 				rudolph.facing = "SOUTH"
 				leastScore = moveRudolphThroughMaze(mazeSquares, rudolph, currentSquare.position, "WEST", leastScore)
 			}
 		case "NORTH":
-			if exit.position == [2]int{rudolph.position[0] - 1, rudolph.position[1]} && currentSquare.score+1 < exit.score {
+			if exit.position == [2]int{rudolph.position[0] - 1, rudolph.position[1]} && currentSquare.score+1 <= exit.score {
 				exit.score = currentSquare.score + 1
 				rudolph.position = exit.position
 				leastScore = moveRudolphThroughMaze(mazeSquares, rudolph, currentSquare.position, "NORTH", leastScore)
-			} else if exit.position == [2]int{rudolph.position[0], rudolph.position[1] - 1} && currentSquare.score+1001 < exit.score {
+			} else if exit.position == [2]int{rudolph.position[0], rudolph.position[1] - 1} && currentSquare.score+1001 <= exit.score {
 				exit.score = currentSquare.score + 1001
 				rudolph.position = exit.position
 				rudolph.facing = "WEST"
 				leastScore = moveRudolphThroughMaze(mazeSquares, rudolph, currentSquare.position, "NORTH", leastScore)
-			} else if exit.position == [2]int{rudolph.position[0], rudolph.position[1] + 1} && currentSquare.score+1001 < exit.score {
+			} else if exit.position == [2]int{rudolph.position[0], rudolph.position[1] + 1} && currentSquare.score+1001 <= exit.score {
 				exit.score = currentSquare.score + 1001
 				rudolph.position = exit.position
 				rudolph.facing = "EAST"
 				leastScore = moveRudolphThroughMaze(mazeSquares, rudolph, currentSquare.position, "NORTH", leastScore)
 			}
 		case "SOUTH":
-			if exit.position == [2]int{rudolph.position[0] + 1, rudolph.position[1]} && currentSquare.score+1 < exit.score {
+			if exit.position == [2]int{rudolph.position[0] + 1, rudolph.position[1]} && currentSquare.score+1 <= exit.score {
 				exit.score = currentSquare.score + 1
 				rudolph.position = exit.position
 				leastScore = moveRudolphThroughMaze(mazeSquares, rudolph, currentSquare.position, "SOUTH", leastScore)
-			} else if exit.position == [2]int{rudolph.position[0], rudolph.position[1] - 1} && currentSquare.score+1001 < exit.score {
+			} else if exit.position == [2]int{rudolph.position[0], rudolph.position[1] - 1} && currentSquare.score+1001 <= exit.score {
 				exit.score = currentSquare.score + 1001
 				rudolph.position = exit.position
 				rudolph.facing = "WEST"
 				leastScore = moveRudolphThroughMaze(mazeSquares, rudolph, currentSquare.position, "SOUTH", leastScore)
-			} else if exit.position == [2]int{rudolph.position[0], rudolph.position[1] + 1} && currentSquare.score+1001 < exit.score {
+			} else if exit.position == [2]int{rudolph.position[0], rudolph.position[1] + 1} && currentSquare.score+1001 <= exit.score {
 				exit.score = currentSquare.score + 1001
 				rudolph.position = exit.position
 				rudolph.facing = "EAST"
@@ -128,6 +129,7 @@ func moveRudolphThroughMaze(mazeSquares map[[2]int]*mazeSquare, rudolph *reindee
 			}
 		}
 	}
+	rudolph.currentPath = rudolph.currentPath[0 : len(rudolph.currentPath)-1]
 	rudolph.position = lastPosition
 	rudolph.facing = lastFacing
 	return leastScore
